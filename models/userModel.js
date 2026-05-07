@@ -1,0 +1,36 @@
+const db = require("../config/db");
+
+const createUser = (
+    name,
+    email,
+    password,
+    role,
+    callback
+) => {
+
+    db.run(
+        `INSERT INTO users
+        (name,email,password,role)
+        VALUES(?,?,?,?)`,
+        [name, email, password, role],
+        callback
+    );
+};
+
+const findByEmail = (
+    email,
+    callback
+) => {
+
+    db.get(
+        `SELECT * FROM users
+         WHERE email=?`,
+        [email],
+        callback
+    );
+};
+
+module.exports = {
+    createUser,
+    findByEmail
+};
